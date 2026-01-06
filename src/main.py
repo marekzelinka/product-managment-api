@@ -1,6 +1,17 @@
-def main():
-    print("Hello from product-managment-api!")
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
+
+from src.database.postgres import close_postgres, init_postgres
+from src.routes.product_routes import product_router
 
 
-if __name__ == "__main__":
-    main()
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    await init_postgres()
+    yield
+    await close_postgres()
+
+
+app = FastAPI(lifespan=lifespan, title="Async FastAPI PostgreSQL Inventory Manager")
+app.include_router(product_router)

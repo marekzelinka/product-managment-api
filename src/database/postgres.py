@@ -1,7 +1,9 @@
 import os
+from typing import Annotated
 
 from asyncpg import Pool, create_pool
 from dotenv import load_dotenv
+from fastapi import Depends
 from loguru import logger
 
 load_dotenv()
@@ -92,3 +94,6 @@ async def close_postgres() -> None:
         except Exception as e:
             logger.error(f"Error closing PostgreSQL connection pool: {e}")
             raise
+
+
+DatabasePoolDep = Annotated[Pool, Depends(get_postgres)]
