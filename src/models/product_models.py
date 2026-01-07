@@ -1,3 +1,5 @@
+from typing import Annotated
+
 from pydantic import BaseModel, ConfigDict, Field
 
 
@@ -21,9 +23,9 @@ class ProductCreate(BaseModel):
     """
 
     name: str
-    price: float = Field(ge=0)
-    quantity: int = Field(ge=0)
-    description: str | None = Field(None, max_length=255)
+    price: Annotated[float, Field(ge=0)]
+    quantity: Annotated[int, Field(ge=0)]
+    description: Annotated[str | None, Field(max_length=255)] = None
 
 
 class ProductUpdate(BaseModel):
@@ -33,9 +35,9 @@ class ProductUpdate(BaseModel):
     """
 
     name: str | None = None
-    price: float | None = Field(None, ge=0)
-    quantity: int | None = Field(None, ge=0)
-    description: str | None = Field(None, max_length=255)
+    price: Annotated[float | None, Field(ge=0)] = None
+    quantity: Annotated[int | None, Field(ge=0)] = None
+    description: Annotated[str | None, Field(max_length=255)] = None
 
 
 class ProductStockUpdate(BaseModel):
@@ -43,4 +45,4 @@ class ProductStockUpdate(BaseModel):
     Represents the stock update for a product's quantity.
     """
 
-    quantity: int = Field(ge=0)
+    quantity: Annotated[int, Field(ge=0)]
