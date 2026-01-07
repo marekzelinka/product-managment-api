@@ -7,6 +7,7 @@ from fastapi import Depends
 from loguru import logger
 
 load_dotenv()
+
 conn_pool: Pool | None = None
 
 
